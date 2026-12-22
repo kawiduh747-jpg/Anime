@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANIME ZONE | Watch anime movies and TV series</title>
+<meta name="description" content="ANIME ZONE: discover, search and watch anime movies and TV series.">
+<meta property="og:title" content="ANIME ZONE"><meta property="og:description" content="Discover and watch anime movies and TV series.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Cpath d='M9 23 16 8l7 15h-4l-3-7-3 7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#06060d;--bg2:#0b1022;--tx:#eef0ff;--mu:#9aa1c4;--p:#8b5cf6;--b:#2f7bff;--r:#ff3b5c;--gl:rgba(255,255,255,.06);--bd:rgba(255,255,255,.11)}
+[data-theme=light]{--bg:#f3f4fb;--bg2:#e6e9f7;--tx:#14162b;--mu:#555b7e;--gl:rgba(255,255,255,.75);--bd:rgba(20,22,43,.12)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--tx);background:radial-gradient(1000px 500px at 85% -10%,rgba(139,92,246,.22),transparent),linear-gradient(var(--bg),var(--bg2)) fixed;min-height:100vh}
+h1,h2,h3,.logo{font-family:Sora,sans-serif;letter-spacing:-.02em}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.glass{background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:14px}
+.wrap{max-width:1280px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;border-radius:0;border-width:0 0 1px}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font-weight:800;font-size:22px}.logo b{background:linear-gradient(90deg,var(--p),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}.links a{padding:8px 11px;border-radius:9px;color:var(--mu);font-weight:500;white-space:nowrap;transition:.2s}
+.links a:hover,.links a.on{color:var(--tx);background:var(--gl)}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--gl);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
+select option{color:#111}textarea{min-height:110px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:0;border-radius:10px;font:600 15px Figtree;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--p),var(--b));transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(47,123,255,.35)}.btn.g{background:var(--gl);color:var(--tx);border:1px solid var(--bd)}.btn.d{background:var(--r)}.btn.s{padding:6px 11px;font-size:13px}
+#sf{width:200px}.ic{background:none;border:0;color:var(--tx);cursor:pointer;font-size:18px}
+main{padding:24px 0 60px;min-height:70vh}
+.hero{position:relative;min-height:440px;border-radius:20px;overflow:hidden;display:flex;align-items:flex-end;background-size:cover;background-position:center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,6,13,.92) 25%,rgba(6,6,13,.2)),linear-gradient(0deg,rgba(6,6,13,.8),transparent 60%)}
+.hero>div{position:relative;padding:36px;max-width:640px;color:#fff}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:10px 0}.hero p{color:#cfd3ee;margin-bottom:18px}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--r);color:#fff}.tag.m{background:var(--p)}.tag.t{background:var(--b)}
+.sec{margin-top:36px}.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}.sh h2{font-size:22px}.sh a{color:var(--b);font-weight:600;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:170px;gap:16px;overflow-x:auto;padding-bottom:8px}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:var(--p)}
+.card .im{position:relative;aspect-ratio:2/3;background:#111}.card img{width:100%;height:100%;object-fit:cover}
+.card .tag{position:absolute;top:8px;left:8px}.card .rt{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);color:#ffd166;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:600}
+.card .in{padding:10px;display:flex;flex-direction:column;gap:3px;flex:1}.card h3{font-size:14px;line-height:1.25}.card small{color:var(--mu)}.card .btn{margin-top:auto;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:8px 14px;border-radius:99px;background:var(--gl);border:1px solid var(--bd);font-weight:500;cursor:pointer;transition:.2s}.chip:hover,.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:14px;margin-bottom:18px}
+.det{display:grid;grid-template-columns:260px 1fr;gap:28px;margin-top:-90px;position:relative;padding:0 8px}.det .pos{border-radius:14px;overflow:hidden;aspect-ratio:2/3;box-shadow:0 20px 50px rgba(0,0,0,.5)}.det .pos img{width:100%;height:100%;object-fit:cover}
+.banner{height:300px;border-radius:20px;background-size:cover;background-position:center;position:relative}.banner:after{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(0deg,var(--bg),transparent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.facts div{padding:10px 14px}.facts span{display:block;color:var(--mu);font-size:12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.player{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.player iframe,.player video{width:100%;height:100%;border:0}
+.wg{display:grid;grid-template-columns:1fr 320px;gap:20px}.eps{max-height:420px;overflow:auto;padding:8px}.eps a{display:block;padding:10px 12px;border-radius:9px}.eps a:hover,.eps a.on{background:var(--p);color:#fff}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.box{padding:20px;margin-bottom:18px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.fg label{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:4px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+.stat{padding:18px;text-align:center}.stat b{font:800 30px Sora}.stat span{color:var(--mu);font-size:13px}
+.auth{max-width:420px;margin:30px auto;padding:26px;display:grid;gap:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;z-index:50;display:none}
+footer{padding:26px 0;border-top:1px solid var(--bd);color:var(--mu);font-size:14px}
+.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.empty{padding:40px;text-align:center;color:var(--mu)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+@media(max-width:800px){.nav{flex-wrap:wrap;height:auto;padding:10px 0}.links{order:3;flex-basis:100%}#sf{width:130px}.det{grid-template-columns:1fr;margin-top:-60px}.det .pos{width:180px}.wg{grid-template-columns:1fr}.hero>div{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<header class="glass"><div class="wrap nav">
+<a class="logo" href="#/">ANIME <b>ZONE</b></a>
+<nav class="links" id="nav"></nav>
+<form id="sform" role="search"><input id="sf" type="search" placeholder="Search anime" aria-label="Search anime"></form>
+<button class="ic" id="theme" aria-label="Toggle light and dark mode">◐</button><span id="acct"></span>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap ft"><span>© <span id="yr"></span> ANIME ZONE. Streams are provided only from authorized sources.</span><span><a href="#/about">About</a> &nbsp; <a href="#/contact">Contact</a></span></div></footer>
+<div id="toast" class="glass" role="status"></div>
+<script>
+// ==== CONFIG: paste your Supabase project values (Project Settings > API) ====
+const SUPABASE_URL='', SUPABASE_KEY='';
+// ============================================================================
+const sb=SUPABASE_URL?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO='https://www.youtube.com/embed/eRsGyueVLvQ';
+const S=[['Crimson Tide Academy','series',2024,'Action,Fantasy',8.7,12,'Ongoing',1],['Neon Samurai: Rebirth','movie',2023,'Sci-Fi,Action',8.4,1,'Completed',1],['Spirit Lantern','movie',2022,'Fantasy,Drama',9.0,1,'Completed',0],['Skyforge Pilots','series',2023,'Mecha,Action',8.2,24,'Completed',0],['Moonlit Detectives','series',2025,'Mystery,Comedy',8.0,8,'Ongoing',0],['Ramen Wars','series',2021,'Comedy,Slice of Life',7.9,13,'Completed',0]];
+let A=[],user=null,admin=false,WL=new Set(),E={},tab='over',editId=null;
+const demo=!sb;
+const sample=()=>S.map((s,i)=>({id:'d'+i,title:s[0],type:s[1],year:s[2],genres:s[3].split(','),rating:s[4],episodes_count:s[5],status:s[6],featured:!!s[7],views:900-i*90,created_at:new Date(Date.now()-i*864e5).toISOString(),description:'Sample entry shown until Supabase is connected.',trailer_url:DEMO,cast_info:'Sample cast',studio:'Sample studio'}));
+const hue=t=>[...t].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
+const art=(a,w=400,h=600)=>{const x=hue(a.title);return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="hsl(${x},70%,35%)"/><stop offset="1" stop-color="hsl(${(x+70)%360},80%,12%)"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><text x="50%" y="52%" fill="#fff" font-family="sans-serif" font-weight="800" font-size="${w/9}" text-anchor="middle">${esc(a.title.slice(0,22))}</text></svg>`)};
+const poster=a=>a.poster_url||art(a),banner=a=>a.banner_url||a.poster_url||art(a,1280,500);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',2600)};
+const seo=(t,d)=>{document.title=t+' | ANIME ZONE';if(d)document.querySelector('meta[name=description]').content=d};
+const ty=a=>a.type==='movie'?'Movie':'TV Series';
+async function load(){if(sb){const{data}=await sb.from('anime').select('*').order('created_at',{ascending:false});A=data||[]}else A=sample();
+ if(sb&&user){const{data}=await sb.from('watchlist').select('anime_id').eq('user_id',user.id);WL=new Set((data||[]).map(r=>r.anime_id))}}
+async function eps(id){if(E[id])return E[id];let d;if(sb){const r=await sb.from('episodes').select('*').eq('anime_id',id).order('number');d=r.data||[]}else{const a=A.find(x=>x.id===id);d=Array.from({length:Math.min(a.episodes_count,5)},(_,i)=>({id:id+i,anime_id:id,number:i+1,title:a.type==='movie'?'Full movie':'Episode '+(i+1),video_url:DEMO}))}return E[id]=d}
+const card=a=>`<article class="card glass"><a href="#/anime/${a.id}"><div class="im"><img loading="lazy" src="${esc(poster(a))}" alt="${esc(a.title)} poster" width="400" height="600"><span class="tag ${a.type==='movie'?'m':'t'}">${ty(a)}</span><span class="rt">★ ${Number(a.rating).toFixed(1)}</span></div></a><div class="in"><h3>${esc(a.title)}</h3><small>${a.year||''} / ${esc((a.genres||[]).slice(0,2).join(', '))}</small><a class="btn s" href="#/watch/${a.id}/1">Watch Now</a></div></article>`;
+const sec=(t,l,list,lnk,row)=>list.length?`<section class="sec"><div class="sh"><h2>${t}</h2>${lnk?`<a href="${lnk}">View all</a>`:''}</div><div class="${row?'row':'grid'}">${list.map(card).join('')}</div></section>`:'';
+const genres=()=>[...new Set(A.flatMap(a=>a.genres||[]))].sort();
+const by=(f,n=12)=>[...A].sort(f).slice(0,n);
+const NAV=[['Home','#/'],['Anime Movies','#/movies'],['TV Series','#/series'],['Genres','#/genres'],['Trending','#/trending'],['Latest Releases','#/latest'],['About Us','#/about'],['Contact Us','#/contact']];
+function chrome(){const h=location.hash||'#/';$('#nav').innerHTML=NAV.map(n=>`<a href="${n[1]}" class="${h.split('?')[0]===n[1]?'on':''}">${n[0]}</a>`).join('');
+ $('#acct').innerHTML=user?`<a class="btn g s" href="#/watchlist">My List</a> ${admin?'<a class="btn g s" href="#/admin">Admin</a> ':''}<button class="btn g s" data-act="out">Sign out</button>`:'<a class="btn s" href="#/login">Sign in</a>'}
+async function home(){const f=A.filter(a=>a.featured),h=f[0]||A[0];if(!h)return empty();
+ const le=sb?(await sb.from('episodes').select('*,anime(title,id)').order('created_at',{ascending:false}).limit(8)).data||[]:A.filter(a=>a.type==='series').slice(0,6).map(a=>({number:1,anime:a,anime_id:a.id}));
+ return `<div class="hero" style="background-image:url('${esc(banner(h))}')"><div><span class="tag">Featured</span><h1>${esc(h.title)}</h1><p>${esc((h.description||'').slice(0,190))}</p><div class="acts"><a class="btn" href="#/watch/${h.id}/1">Watch Now</a><a class="btn g" href="#/anime/${h.id}">Details</a></div></div></div>
+ ${sec('Featured anime',0,f.slice(0,6),'',1)}${sec('Trending anime movies',0,by((a,b)=>b.views-a.views,40).filter(a=>a.type==='movie').slice(0,8),'#/movies',1)}${sec('Popular TV series',0,by((a,b)=>b.views-a.views,40).filter(a=>a.type==='series').slice(0,8),'#/series',1)}${sec('Recently added',0,A.slice(0,8),'#/latest',1)}
+ ${le.length?`<section class="sec"><div class="sh"><h2>Latest episodes</h2></div><div class="chips">${le.map(e=>`<a class="chip" href="#/watch/${e.anime_id}/${e.number}">${esc(e.anime?.title)} Ep ${e.number}</a>`).join('')}</div></section>`:''}
+ ${sec('Top rated',0,by((a,b)=>b.rating-a.rating,8),'#/search?sort=top',1)}<section class="sec"><div class="sh"><h2>Genres</h2></div><div class="chips">${genres().map(g=>`<a class="chip" href="#/genres?genre=${encodeURIComponent(g)}">${esc(g)}</a>`).join('')}</div></section>`}
+const empty=()=>'<div class="empty glass">No anime found. Try clearing the filters.</div>';
+const PRE={movies:{type:'movie',t:'Anime Movies'},series:{type:'series',t:'TV Series'},genres:{t:'Genres'},trending:{sort:'views',t:'Trending'},latest:{sort:'new',t:'Latest Releases'},search:{t:'Search'}};
+function browse(page,q){const p=PRE[page],g=k=>q.get(k)||'',F={q:g('q'),genre:g('genre'),year:g('year'),rating:g('rating'),type:g('type')||p.type||'',status:g('status')},sort=g('sort')||p.sort||'new';
+ let L=A.filter(a=>(!F.q||a.title.toLowerCase().includes(F.q.toLowerCase()))&&(!F.genre||(a.genres||[]).includes(F.genre))&&(!F.year||a.year==F.year)&&(!F.rating||a.rating>=F.rating)&&(!F.type||a.type===F.type)&&(!F.status||a.status===F.status));
+ L.sort(sort==='views'?(a,b)=>b.views-a.views:sort==='top'?(a,b)=>b.rating-a.rating:(a,b)=>new Date(b.created_at)-new Date(a.created_at));
+ const yrs=[...new Set(A.map(a=>a.year))].sort((a,b)=>b-a),o=(v,s)=>`<option value="${esc(v)}" ${String(s)===String(v)?'selected':''}>`;
+ return `<h1>${p.t}${F.genre?': '+esc(F.genre):''}</h1><br>${page==='genres'&&!F.genre?`<div class="chips">${genres().map(x=>`<a class="chip" href="#/genres?genre=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div><br>`:''}
+ <form class="filters glass" data-page="${page}"><input name="q" value="${esc(F.q)}" placeholder="Title" aria-label="Title"><select name="genre" aria-label="Genre"><option value="">All genres</option>${genres().map(x=>o(x,F.genre)+esc(x)+'</option>').join('')}</select><select name="year" aria-label="Year"><option value="">Any year</option>${yrs.map(x=>o(x,F.year)+x+'</option>').join('')}</select><select name="rating" aria-label="Rating"><option value="">Any rating</option>${[9,8,7,6].map(x=>o(x,F.rating)+x+'+ stars</option>').join('')}</select><select name="type" aria-label="Type"><option value="">Movies and series</option>${o('movie',F.type)}Movie</option>${o('series',F.type)}TV Series</option></select><select name="status" aria-label="Status"><option value="">Any status</option>${o('Ongoing',F.status)}Ongoing</option>${o('Completed',F.status)}Completed</option></select><input type="hidden" name="sort" value="${sort}"></form>
+ <p style="color:var(--mu);margin-bottom:12px">${L.length} result${L.length==1?'':'s'}</p>${L.length?`<div class="grid">${L.map(card).join('')}</div>`:empty()}`}
+const share=(a)=>{const u=encodeURIComponent(location.href),t=encodeURIComponent(a.title+' on ANIME ZONE');return `<a class="btn g s" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a class="btn g s" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${t}">X</a><a class="btn g s" target="_blank" rel="noopener" href="https://wa.me/?text=${t}%20${u}">WhatsApp</a>`};
+const rel=a=>A.filter(x=>x.id!==a.id&&(x.genres||[]).some(g=>(a.genres||[]).includes(g))).slice(0,6);
+const vid=u=>/\.(mp4|webm|m3u8)(\?|$)/i.test(u)?`<video controls playsinline src="${esc(u)}"></video>`:`<iframe src="${esc(u)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="Video player"></iframe>`;
+async function detail(id){const a=A.find(x=>x.id===id);if(!a)return empty();seo(a.title,(a.description||'').slice(0,150));const e=await eps(id);
+ return `<div class="banner" style="background-image:url('${esc(banner(a))}')"></div><div class="det"><div class="pos"><img src="${esc(poster(a))}" alt="${esc(a.title)} poster"></div><div><h1>${esc(a.title)}</h1><div class="chips" style="margin:10px 0"><span class="tag ${a.type==='movie'?'m':'t'}">${ty(a)}</span>${(a.genres||[]).map(g=>`<a class="chip" href="#/genres?genre=${encodeURIComponent(g)}">${esc(g)}</a>`).join('')}</div><p>${esc(a.description)}</p>
+ <div class="facts"><div class="glass"><span>Rating</span>★ ${Number(a.rating).toFixed(1)} / 10</div><div class="glass"><span>Year</span>${a.year||'n/a'}</div><div class="glass"><span>Episodes</span>${a.episodes_count}</div><div class="glass"><span>Status</span>${esc(a.status)}</div><div class="glass"><span>Studio</span>${esc(a.studio||'n/a')}</div><div class="glass"><span>Cast</span>${esc(a.cast_info||'n/a')}</div></div>
+ <div class="acts"><a class="btn" href="#/watch/${a.id}/${e[0]?.number||1}">Watch Anime</a><button class="btn g" data-act="wl" data-id="${a.id}">${WL.has(a.id)?'Remove from list':'Add to watchlist'}</button>${share(a)}</div></div></div>
+ ${a.trailer_url?`<section class="sec"><div class="sh"><h2>Trailer</h2></div><div class="player">${vid(a.trailer_url)}</div></section>`:''}${sec('Related anime',0,rel(a),'',1)}`}
+async function watch(id,n){const a=A.find(x=>x.id===id);if(!a)return empty();const e=await eps(id),c=e.find(x=>x.number==n)||e[0];seo('Watch '+a.title);
+ if(!c)return `<div class="empty glass">No episodes have been added for ${esc(a.title)} yet.</div>`;
+ if(sb){sb.rpc('inc_views',{aid:id});if(user)sb.from('history').upsert({user_id:user.id,anime_id:id,episode_number:c.number,watched_at:new Date().toISOString()})}
+ const i=e.indexOf(c),pv=e[i-1],nx=e[i+1];
+ return `<div class="wg"><div><div class="player">${vid(c.video_url)}</div><div class="acts"><a class="btn g ${pv?'':'d'}" ${pv?`href="#/watch/${id}/${pv.number}"`:'aria-disabled="true" style="opacity:.4;pointer-events:none;background:var(--gl)"'}>Previous</a><a class="btn" ${nx?`href="#/watch/${id}/${nx.number}"`:'aria-disabled="true" style="opacity:.4;pointer-events:none"'}>Next episode</a><a class="btn g" href="#/anime/${id}">Anime details</a></div><h2>${esc(a.title)}: ${esc(c.title||'Episode '+c.number)}</h2><p style="color:var(--mu)">${ty(a)} / ${a.year||''} / ★ ${Number(a.rating).toFixed(1)}</p><p>${esc(a.description)}</p></div>
+ <aside class="glass eps"><h3 style="padding:8px">Episodes</h3>${e.map(x=>`<a href="#/watch/${id}/${x.number}" class="${x===c?'on':''}">${x.number}. ${esc(x.title)}</a>`).join('')}</aside></div>${sec('You may also like',0,rel(a),'',1)}`}
+async function mylist(){if(!user)return login('Sign in to see your list.');const {data}=await sb.from('history').select('*').eq('user_id',user.id).order('watched_at',{ascending:false}).limit(12);
+ const rc=(data||[]).map(h=>A.find(a=>a.id===h.anime_id)).filter(Boolean);return `<h1>My watchlist</h1>${A.filter(a=>WL.has(a.id)).length?`<div class="grid" style="margin-top:14px">${A.filter(a=>WL.has(a.id)).map(card).join('')}</div>`:'<div class="empty glass">Your list is empty. Open an anime and choose Add to watchlist.</div>'}${sec('Recently watched',0,rc,'',1)}`}
+function login(msg){return `<form class="auth glass" data-form="auth"><h2>Sign in to ANIME ZONE</h2><p style="color:var(--mu)">${esc(msg||'Save a watchlist and pick up where you left off.')}</p>${demo?'<p class="tag">Connect Supabase in index.html to enable accounts.</p>':''}<input name="email" type="email" placeholder="Email" required aria-label="Email"><input name="password" type="password" minlength="6" placeholder="Password (6+ characters)" required aria-label="Password"><button class="btn" name="mode" value="in">Sign in</button><button class="btn g" name="mode" value="up">Create account</button></form>`}
+const about=()=>'<div class="box glass"><h1>About ANIME ZONE</h1><br><p>ANIME ZONE is a home for anime movies and TV series. Browse by genre, search by title, keep a watchlist and continue where you stopped. Every video on the site comes from a licensed or otherwise authorized source.</p></div>';
+const contact=()=>'<form class="auth glass" data-form="msg"><h2>Contact us</h2><input name="name" placeholder="Your name" required aria-label="Name"><input name="email" type="email" placeholder="Email" required aria-label="Email"><textarea name="message" placeholder="How can we help?" required aria-label="Message"></textarea><button class="btn">Send message</button></form>';
+async function adminView(){if(!admin)return login('Admin access only. Sign in with an administrator account.');
+ const T=[['over','Overview'],['anime','Anime'],['form',editId?'Edit anime':'Add anime'],['eps','Episodes'],['msg','Messages']];let b='';
+ if(tab==='over'){const c=async(t,f)=>{let q=sb.from(t).select('*',{count:'exact',head:true});if(f)q=f(q);return (await q).count||0};
+  const v=[['Anime titles',A.length],['Movies',A.filter(a=>a.type==='movie').length],['TV series',A.filter(a=>a.type==='series').length],['Episodes',await c('episodes')],['Users',await c('profiles')],['Watchlist saves',await c('watchlist')],['Total views',A.reduce((s,a)=>s+(a.views||0),0)],['Messages',await c('messages')]];
+  b=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${v.map(x=>`<div class="stat glass"><b>${x[1]}</b><br><span>${x[0]}</span></div>`).join('')}</div>`}
+ if(tab==='anime')b=`<div class="glass box" style="overflow:auto"><table><tr><th>Title</th><th>Type</th><th>Year</th><th>Featured</th><th></th></tr>${A.map(a=>`<tr><td>${esc(a.title)}</td><td>${ty(a)}</td><td>${a.year||''}</td><td><input type="checkbox" style="width:auto" data-act="feat" data-id="${a.id}" ${a.featured?'checked':''} aria-label="Featured"></td><td><button class="btn g s" data-act="edit" data-id="${a.id}">Edit</button> <button class="btn d s" data-act="del" data-id="${a.id}">Delete</button></td></tr>`).join('')}</table></div>`;
+ if(tab==='form'){const a=A.find(x=>x.id===editId)||{type:'series',status:'Ongoing',episodes_count:1,genres:[]},f=(n,l,t='text',x='')=>`<label>${l}<input name="${n}" type="${t}" value="${esc(a[n]??'')}" ${x}></label>`;
+  b=`<form class="glass box" data-form="anime"><div class="fg">${f('title','Title','text','required')}<label>Type<select name="type"><option value="movie" ${a.type==='movie'?'selected':''}>Movie</option><option value="series" ${a.type==='series'?'selected':''}>TV Series</option></select></label>${f('year','Release year','number')}${f('rating','Rating (0-10)','number','step=0.1 min=0 max=10')}${f('episodes_count','Number of episodes','number')}<label>Status<select name="status"><option ${a.status==='Ongoing'?'selected':''}>Ongoing</option><option ${a.status==='Completed'?'selected':''}>Completed</option></select></label><label>Genres (comma separated)<input name="genres" value="${esc((a.genres||[]).join(', '))}"></label>${f('studio','Studio')}${f('cast_info','Cast and production')}${f('trailer_url','Trailer embed URL')}${f('poster_url','Poster URL')}<label>Upload poster<input type="file" name="posterf" accept="image/*"></label>${f('banner_url','Banner URL')}<label>Upload banner<input type="file" name="bannerf" accept="image/*"></label></div><br><label>Description<textarea name="description">${esc(a.description||'')}</textarea></label><br><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="featured" style="width:auto" ${a.featured?'checked':''}>Show as featured</label><br><button class="btn">${editId?'Save changes':'Add anime'}</button> ${editId?'<button type="button" class="btn g" data-act="newform">Cancel</button>':''}</form>`}
+ if(tab==='eps'){const id=window.epA||A[0]?.id,e=id?await eps(id):[];b=`<div class="glass box"><label>Anime<select id="epsel">${A.map(a=>`<option value="${a.id}" ${a.id===id?'selected':''}>${esc(a.title)}</option>`).join('')}</select></label><br><table><tr><th>No.</th><th>Title</th><th>Video link</th><th></th></tr>${e.map(x=>`<tr><td>${x.number}</td><td>${esc(x.title)}</td><td style="word-break:break-all">${esc(x.video_url)}</td><td><button class="btn d s" data-act="delep" data-id="${x.id}">Delete</button></td></tr>`).join('')}</table></div><form class="glass box" data-form="ep"><h3>Add episode</h3><br><div class="fg"><label>Number<input name="number" type="number" min="1" value="${(e.at(-1)?.number||0)+1}" required></label><label>Title<input name="title"></label><label>Video embed or file URL<input name="video_url" required></label></div><br><button class="btn">Add episode</button></form>`}
+ if(tab==='msg'){const {data}=await sb.from('messages').select('*').order('created_at',{ascending:false});b=`<div class="glass box">${(data||[]).map(m=>`<p><b>${esc(m.name)}</b> (${esc(m.email)})<br>${esc(m.message)}</p><hr style="border-color:var(--bd);margin:10px 0">`).join('')||'No messages yet.'}</div>`}
+ return `<h1>Admin dashboard</h1><div class="tabs" style="margin-top:14px">${T.map(t=>`<button class="chip ${tab===t[0]?'on':''}" data-act="tab" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>${b}`}
+async function route(){chrome();window.scrollTo(0,0);const [pa,qs]=(location.hash||'#/').slice(2).split('?'),p=pa.split('/'),q=new URLSearchParams(qs||''),app=$('#app');let h='';
+ try{if(!A.length&&!demo&&!window.loaded){}
+ const k=p[0]||'';seo(k?(PRE[k]?.t||k[0].toUpperCase()+k.slice(1)):'Watch anime movies and TV series','Discover and watch anime movies and TV series on ANIME ZONE.');
+ h=k===''?await home():PRE[k]?browse(k,q):k==='anime'?await detail(p[1]):k==='watch'?await watch(p[1],p[2]):k==='watchlist'?await mylist():k==='login'?login():k==='about'?about():k==='contact'?contact():k==='admin'?await adminView():'<div class="empty glass">Page not found. <a href="#/" style="color:var(--b)">Back to home</a></div>'}
+ catch(err){console.error(err);h='<div class="empty glass">Something went wrong while loading this page. Refresh and try again.</div>'}
+ app.innerHTML=h}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+ if(a==='out'){await sb.auth.signOut();location.hash='#/'}
+ if(a==='wl'){if(!user){location.hash='#/login';return}if(WL.has(id)){await sb.from('watchlist').delete().match({user_id:user.id,anime_id:id});WL.delete(id)}else{await sb.from('watchlist').insert({user_id:user.id,anime_id:id});WL.add(id)}t.textContent=WL.has(id)?'Remove from list':'Add to watchlist';toast(WL.has(id)?'Added to your watchlist':'Removed from your watchlist')}
+ if(a==='tab'){tab=id;editId=null;route()}if(a==='newform'){editId=null;route()}
+ if(a==='edit'){editId=id;tab='form';route()}
+ if(a==='feat'){await sb.from('anime').update({featured:t.checked}).eq('id',id);await load();toast('Featured list updated')}
+ if(a==='del'&&confirm('Delete this anime and all its episodes?')){await sb.from('anime').delete().eq('id',id);await load();toast('Anime deleted');route()}
+ if(a==='delep'){await sb.from('episodes').delete().eq('id',id);delete E[window.epA];toast('Episode deleted');route()}});
+document.addEventListener('change',e=>{const f=e.target.closest('.filters');if(f){const p=new URLSearchParams(new FormData(f));[...p].forEach(([k,v])=>{if(!v)p.delete(k)});location.hash='#/'+f.dataset.page+'?'+p}
+ if(e.target.id==='epsel'){window.epA=e.target.value;route()}});
+document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(f.id==='sform'){e.preventDefault();location.hash='#/search?q='+encodeURIComponent($('#sf').value);return}
+ if(f.classList.contains('filters')){e.preventDefault();return}if(!k)return;e.preventDefault();if(!sb)return toast('Connect Supabase first (see README.md)');const d=Object.fromEntries(new FormData(f));
+ try{if(k==='auth'){const m=e.submitter.value,r=m==='up'?await sb.auth.signUp({email:d.email,password:d.password}):await sb.auth.signInWithPassword({email:d.email,password:d.password});if(r.error)return toast(r.error.message);toast(m==='up'?'Account created. Check your email if confirmation is required.':'Signed in');if(m==='in')location.hash='#/'}
+ if(k==='msg'){const r=await sb.from('messages').insert(d);if(r.error)return toast('Could not send. Try again.');f.reset();toast('Message sent. Thank you!')}
+ if(k==='ep'){d.anime_id=window.epA||A[0].id;d.number=+d.number;const r=await sb.from('episodes').insert(d);if(r.error)return toast(r.error.message);delete E[d.anime_id];toast('Episode added');route()}
+ if(k==='anime'){const up=async(n)=>{const fl=f[n+'f'].files[0];if(!fl)return d[n+'_url'];const p=`${n}/${Date.now()}-${fl.name.replace(/[^\w.]/g,'_')}`,r=await sb.storage.from('media').upload(p,fl);if(r.error)throw r.error;return sb.storage.from('media').getPublicUrl(p).data.publicUrl};
+  const row={title:d.title,type:d.type,year:+d.year||null,rating:+d.rating||0,episodes_count:+d.episodes_count||1,status:d.status,genres:d.genres.split(',').map(s=>s.trim()).filter(Boolean),studio:d.studio,cast_info:d.cast_info,trailer_url:d.trailer_url,description:d.description,featured:!!d.featured,poster_url:await up('poster')||null,banner_url:await up('banner')||null};
+  const r=editId?await sb.from('anime').update(row).eq('id',editId):await sb.from('anime').insert(row);if(r.error)return toast(r.error.message);editId=null;tab='anime';await load();toast('Anime saved');route()}}catch(x){toast(x.message||'Something went wrong')}});
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('az-theme',t)};
+document.documentElement.dataset.theme=localStorage.getItem('az-theme')||'dark';$('#yr').textContent=new Date().getFullYear();
+window.addEventListener('hashchange',route);
+(async()=>{if(sb){const{data}=await sb.auth.getSession();user=data.session?.user||null;sb.auth.onAuthStateChange(async(_,s)=>{user=s?.user||null;admin=false;if(user){const r=await sb.from('profiles').select('is_admin').eq('id',user.id).maybeSingle();admin=!!r.data?.is_admin}else WL=new Set();await load();route()});
+ if(user){const r=await sb.from('profiles').select('is_admin').eq('id',user.id).maybeSingle();admin=!!r.data?.is_admin}}
+ await load();route()})();
+</script></body></html>
